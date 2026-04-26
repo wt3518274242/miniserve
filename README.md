@@ -20,7 +20,109 @@ Sometimes this is just a more practical and quick way than doing things properly
 ## Screenshot
 
 ![Screenshot](screenshot.png)
+## 中文使用说明
 
+### 简介
+miniserve 是一个小巧、自包含的跨平台 CLI 工具，允许您只需获取二进制文件即可通过 HTTP 提供文件服务。
+
+### 基本使用
+
+#### 1. 服务当前目录
+```bash
+miniserve
+```
+**中文说明**：这将在默认端口 8080 上启动一个文件服务器，共享当前目录下的所有文件。
+
+#### 2. 指定要服务的目录
+```bash
+miniserve "D:\我的文档"
+```
+**中文说明**：共享指定目录 `D:\我的文档` 下的所有文件。
+
+#### 3. 指定端口号
+```bash
+miniserve -p 3000
+```
+**中文说明**：在端口 3000 上启动服务，而不是默认的 8080 端口。
+
+#### 4. 启用详细日志
+```bash
+miniserve -v
+```
+**中文说明**：显示详细的访问日志，包括每次请求的信息。
+
+### Windows 平台特别说明
+
+#### 下载和安装
+1. 访问 GitHub Releases 页面下载 Windows 版本
+2. 文件名通常为：`miniserve-x86_64-pc-windows-msvc.exe`
+3. （可选）重命名为 `miniserve.exe` 方便使用
+
+#### 基本使用示例
+```powershell
+# 导航到 miniserve.exe 所在目录
+cd "C:\工具\miniserve"
+
+# 启动当前目录的文件服务器
+.\miniserve.exe
+
+# 或者指定要共享的目录
+.\miniserve.exe "D:\我的文档"
+
+# 指定端口和启用详细日志
+.\miniserve.exe -p 3000 -v "D:\我的文档"
+```
+
+#### 局域网访问
+```powershell
+# 首先查看您的局域网 IP 地址
+ipconfig
+
+# 假设您的 IP 是 192.168.1.100
+.\miniserve.exe -i 192.168.1.100 -p 8080 -q "D:\共享文件"
+```
+**中文说明**：
+- `-i 192.168.1.100`：绑定到局域网 IP 地址
+- `-q`：在页面上显示二维码，方便手机扫描访问
+- 局域网内的其他设备可以通过 `http://192.168.1.100:8080` 访问
+
+#### 安全共享
+```powershell
+# 设置用户名和密码保护
+.\miniserve.exe --auth admin:MySecurePassword123 "D:\私密文件"
+
+# 结合随机路由增强安全性
+.\miniserve.exe --auth admin:MySecurePassword123 --random-route "D:\私密文件"
+```
+
+### 常用参数速查表
+
+| 参数 | 中文说明 | 示例 |
+|------|---------|------|
+| `-v, --verbose` | 启用详细日志 | `miniserve -v` |
+| `-p, --port <PORT>` | 指定监听端口 | `miniserve -p 3000` |
+| `-i, --interfaces <IP>` | 绑定到指定 IP | `miniserve -i 192.168.1.100` |
+| `-u, --upload-files` | 启用文件上传 | `miniserve -u` |
+| `--auth <USER:PASS>` | 设置访问密码 | `miniserve --auth user:pass` |
+| `-q, --qrcode` | 显示二维码 | `miniserve -q` |
+| `--random-route` | 生成随机路由 | `miniserve --random-route` |
+
+### 实用场景示例
+
+#### 场景 1：快速分享文件给同事
+```powershell
+.\miniserve.exe -u -i 192.168.1.100 -p 8080 -q "D:\团队共享"
+```
+
+#### 场景 2：临时展示前端项目
+```powershell
+.\miniserve.exe --spa --index index.html "D:\我的项目\dist"
+```
+
+#### 场景 3：家庭媒体共享
+```powershell
+.\miniserve.exe -i 192.168.1.100 -p 8080 -q "D:\家庭照片"
+```
 ## How to use
 
 ### Serve a directory:
